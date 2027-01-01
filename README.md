@@ -1,165 +1,120 @@
 # CivicPulse – Service Analytics Platform
 
-## About the Project
+CivicPulse is a service analytics project based on service request data for Aravali Estates Facility Services.
 
-CivicPulse is a data analytics project based on service request data for Aravali Estates Facility Services.
-
-The main aim is to organise service request data, understand service performance, analyse historical trends and present useful insights through an interactive dashboard.
+The project helps analyse service requests, completion times, site performance, and penalty exposure. Release 2.0 also introduces a 14-day service request volume forecast.
 
 ## Project Releases
 
 ### Release 1.0 – Data Foundation and Service Analytics
 
-- Loading and checking source data
-- Creating a SQLite database
-- Building a DuckDB data warehouse
-- Analysing service requests using SQL
-- Checking data quality and privacy
-- Creating an interactive dashboard
-- Preparing project reports and service measures
+- Loading and validating monthly service request data.
+- Building a SQLite database and DuckDB data warehouse.
+- Analysing service requests using SQL.
+- Measuring completion times and service performance.
+- Creating a Streamlit dashboard.
+- Checking data privacy and pipeline reliability.
 
-### Release 2.0 – Forecasting and Predictive Analytics
+### Release 2.0 – Forecasting
 
-- Preparing daily historical data for forecasting
-- Building a baseline forecasting approach
-- Evaluating forecasts against historical actual requests
-- Comparing forecasting methods
-- Generating a 14-day forecast for November 1–14, 2026
-- Validating forecast outputs for missing values, negative values and duplicate records
+Release 2.0 adds an initial baseline forecast for service request volumes.
 
-The initial baseline forecast uses historical request patterns. Further model development and evaluation can improve forecasting in future releases.
+- Forecast period: 14 days.
+- Coverage: 21 sites.
+- Priorities: P1, P2 and P3.
+- Forecast output: 882 records.
+- Baseline replay MAE: approximately 0.716 requests.
 
-## Tools Used
+The forecast is an initial baseline and can be improved with further testing.
 
-- Python
-- SQL
-- SQLite
-- DuckDB
-- Pandas
-- Streamlit
-- Plotly
-- Pytest
+A resolution-time prediction model is included in the design scope but has not yet been developed or tested.
 
-## My Work
+## Requirements
 
-I worked on the data warehouse, SQL queries, service measures, data validation and testing. I also worked on the Streamlit dashboard to present results using charts and tables.
+- Python 3.12
+- Git
+- The 12 monthly AEFS request CSV files
+- The AEFS targets CSV file
 
-For Release 2.0, I worked on preparing forecasting data, evaluating baseline forecasting methods, generating forecast outputs and validating the results.
+## Project Setup
 
-## Project Files
+1. Clone the repository:
 
-- `load.py` – Loads and checks the data.
-- `run_pipeline.py` – Runs the data pipeline.
-- `src/` – Contains warehouse, validation and forecasting code.
-- `sql/` – Contains SQL queries.
-- `tests/` – Contains project tests.
-- `app.py` – Runs the dashboard.
-- `public_dashboard.duckdb` – Database used by the dashboard.
-- `outputs/` – Contains forecasting datasets and results.
-- `docs/` – Project documents.
-- `report/` – Project findings.
+```powershell
+git clone https://github.com/karish2846-sudo/CivicPulse-Phase1.git
+cd CivicPulse-Phase1
+```
 
-## Release 2.0 Forecast Validation
+2. Create a virtual environment:
 
-The initial 14-day forecast contains:
+```powershell
+py -3.12 -m venv .venv
+```
 
-- 882 forecast records
-- 21 sites
-- 3 priority categories
-- 14 forecast days
-- No missing forecast values
-- No negative forecast values
-- No duplicate site-priority-date records
+3. Install the required packages:
 
-The baseline replay evaluation produced an overall Mean Absolute Error (MAE) of approximately 0.716 requests.
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-These results represent an initial baseline evaluation and should not be treated as a guarantee of future forecast accuracy.
+4. Place the 12 monthly CSV files and `AEFS_requests_targets.csv` in the project root folder.
 
-## How to Set Up the Project
+These source files are provided separately and are not included in the public repository.
 
-The project was tested using Python 3.12.
+## Run the Pipeline
 
-1. Clone the GitHub repository.
-2. Open the project folder in PowerShell.
-3. Create a virtual environment:
+```powershell
+.\.venv\Scripts\python.exe run_pipeline.py
+```
 
-`python -m venv .venv`
+The pipeline loads the source data, builds the warehouse, and runs validation.
 
-4. Activate it:
+## Run Tests
 
-`.venv\Scripts\Activate.ps1`
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
-5. Install the required packages:
+## Forecast Files
 
-`pip install -r requirements.txt`
+Release 2.0 forecast-related files are available in:
 
-## How to Run the Pipeline
+**Source code**
+- `src/forecast_r2.py`
+- `src/validate_forecast_r2.py`
 
-The project uses 12 monthly CSV files from November 2025 to October 2026.
+**Outputs**
+- `outputs/r2_14_day_forecast.csv`
+- `outputs/r2_baseline_replay.csv`
+- `outputs/r2_daily_forecast_base.csv`
 
-Place all 12 source files in the main project folder. The files should follow this naming pattern:
+## Project Documents
 
-`AEFS_requests_2025_11.csv` to `AEFS_requests_2026_10.csv`
+- [Original Design Document](docs/design.md)
+- [Release 2.0 Design Update](docs/Design_Update_v2.md)
+- [Measure Definitions](docs/measures.md)
+- [Privacy and Pipeline Check](docs/PRIVACY_AND_PIPELINE_CHECK.md)
 
-These files contain private client data and are not included in this public repository.
+## Dashboard
 
-After adding the files, run:
+The Streamlit dashboard can be started using:
 
-`python run_pipeline.py`
-
-## How to Run Forecasting
-
-Run the baseline forecast:
-
-`python src/forecast_r2.py`
-
-Validate the forecast:
-
-`python src/validate_forecast_r2.py`
-
-The generated forecast is saved in:
-
-`outputs/r2_14_day_forecast.csv`
-
-## How to Run Tests
-
-To check the project, run:
-
-`pytest -q`
-
-## How to Open the Dashboard
-
-The dashboard uses a separate database named `public_dashboard.duckdb`.
-
-Run:
-
-`streamlit run app.py`
-
-The dashboard database is separate from the warehouse database created by the pipeline.
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
 
 ## Data Privacy
 
-Personal details such as resident names, mobile numbers and flat details are not included in the warehouse fact table.
+Raw source files may contain personal information.
 
-Original CSV files and private databases should not be uploaded to a public GitHub repository.
+Do not upload raw CSV files, resident names, mobile numbers, or other personal details to the public repository.
 
-## Current Limitations
+The project keeps personal information out of the analytical warehouse outputs.
 
-Some contract details, such as penalty rates, monthly limits and response times, are still awaiting client confirmation. Final penalty calculations will be completed once these details are confirmed.
+## Current Development Status
 
-Release 2.0 currently uses a baseline forecasting method. Further forecasting evaluation and model improvements remain future development areas.
-
-## Project Documentation
-
-- [Design Document](docs/design.md)
-- [Measure Definitions](docs/measures.md)
-- [Privacy and Pipeline Check](docs/PRIVACY_AND_PIPELINE_CHECK.md)
-- [Project Findings](report/findings.md)
-- [Warehouse Handover](src/WAREHOUSE_HANDOVER.md)
-
-## Project Details
-
-**Project:** CivicPulse – Service Analytics Platform  
-**Internship:** LogicVeda – Data Science and Analytics  
-**Release:** 2.0  
-**Repository:** CivicPulse-Phase1
+- Release 1.0 data foundation and analytics completed.
+- Release 2.0 baseline forecasting implemented.
+- Forecast validation completed.
+- Resolution-time model remains planned work.
+- Design update prepared; mentor/client approval is pending.

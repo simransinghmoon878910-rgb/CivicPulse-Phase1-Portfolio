@@ -1,0 +1,2 @@
+folds,test_start,test_end,records,MAE,RMSE,actual_total,forecast_total
+6,2026-08-09,2026-10-31,31752,0.2771478961955152,0.6324854092348184,6098.0,6476.0

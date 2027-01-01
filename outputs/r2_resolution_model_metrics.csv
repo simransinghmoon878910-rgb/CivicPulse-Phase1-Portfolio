@@ -1,0 +1,4 @@
+model,test_requests,MAE_hours,RMSE_hours
+Priority median baseline,4482,26.232,79.193
+Original Random Forest,4482,27.225,70.91
+Log-transformed Random Forest,4482,24.757,74.61
